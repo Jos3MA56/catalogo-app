@@ -1,7 +1,7 @@
 # Catálogo y carrito para Android
 
 Ejemplo académico con MySQL 8.4 LTS, Express y React Native con Expo SDK 58.
-La guía en Word explica cómo instalar las herramientas, ejecutar el ejemplo y
+La guía en los videos explica cómo instalar las herramientas, ejecutar el ejemplo y
 preparar un lanzamiento de prueba interna en Google Play.
 
 - `database/01_catalogo.sql` crea y carga el catálogo.
