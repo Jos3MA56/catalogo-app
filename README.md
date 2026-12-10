@@ -13,3 +13,5 @@ preparar un lanzamiento de prueba interna en Google Play.
 Usa Node.js 24. Cada carpeta tiene su propio `package-lock.json`. Instala las
 dependencias con `npm ci` dentro de `api` y `mobile`. Para ejecutar la prueba
 unitaria, usa `npm test` dentro de `mobile`.
+
+El catalogo consulta MySql desde Express en /api/productos
