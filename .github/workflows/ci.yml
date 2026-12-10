@@ -1,0 +1,40 @@
+name: Integración y calidad
+on:
+  push:
+    branches: [develop, 'release/**']
+  pull_request:
+    branches: [develop, main, 'release/**']
+
+permissions:
+  contents: read
+
+jobs:
+  carrito:
+    name: Prueba carrito
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node --test mobile/src/carrito.test.cjs
+
+  calidad:
+    name: Calidad Android
+    if: startsWith(github.ref, 'refs/heads/release/') || startsWith(github.base_ref, 'release/') || github.base_ref == 'main'
+    needs: carrito
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+      - run: node --check api/server.js
+      - run: npm ci
+        working-directory: mobile
+      - run: npx --yes expo-doctor
+        working-directory: mobile
+      - run: npx expo export --platform android
+        working-directory: mobile
